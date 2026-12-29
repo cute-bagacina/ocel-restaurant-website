@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183d32">
+<meta name="description" content="Explore our restaurant menu, delicious meals and drinks.">
+<title>OCEL KITCHEN | Restaurant Menu</title>
+<style>
+:root{--green:#183d32;--lime:#d7f36a;--paper:#f7f6f0;--ink:#20251f;--muted:#73796f;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+header{background:var(--green);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:900;letter-spacing:1px;font-size:20px}
+.logo span{color:var(--lime)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:60px 6% 48px;background:var(--green);color:white;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:18px 0}
+.hero p{color:#d5e0d8;line-height:1.8;max-width:460px}
+.hero img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+.btn{display:inline-block;margin-top:14px;background:var(--lime);color:var(--green);padding:13px 22px;text-decoration:none;font-weight:800;border-radius:4px}
+main{max-width:1200px;margin:auto;padding:45px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:8px 0 22px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.categories button{border:1px solid #d6d9ce;background:transparent;padding:10px 17px;border-radius:30px;font:inherit;cursor:pointer}
+.categories button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:white;border-radius:8px;overflow:hidden;border:1px solid #e9e9e1}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#e7e8df}
+.card-body{padding:16px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{margin:0;font-size:18px}
+.price{font-weight:900;color:#386746;white-space:nowrap}
+.card p{font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:0}
+.video-section{background:#e9eddf;padding:35px;border-radius:10px;margin-top:45px}
+.video-section p{color:var(--muted);line-height:1.7}
+video,iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#17271f}
+.video-note{font-size:12px;color:var(--muted)}
+footer{background:var(--green);color:white;padding:30px 6%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer p{margin:5px 0;color:#d5e0d8;font-size:13px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding-top:38px}.hero img{height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card img{height:140px}.card-body{padding:12px}.card h3{font-size:15px}.price{font-size:13px}main{padding-top:32px}.video-section{padding:20px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.card img{height:200px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">OCEL <span>KITCHEN.</span></div>
+  <nav><a href="#menu">Our Menu</a><a href="#video">Food Videos</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">GOOD FOOD. GOOD MOOD.</div>
+    <h1>Made with<br>love. Served<br>with flavor.</h1>
+    <p>Discover your favorites, explore our menu, and find something delicious for your next meal.</p>
+    <a class="btn" href="#menu">EXPLORE OUR MENU ↓</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1000&q=80" alt="Delicious restaurant meal">
+</section>
+
+<main>
+  <section id="menu">
+    <div class="section-head">
+      <div><div class="eyebrow" style="color:#386746">FRESH FROM OUR KITCHEN</div><h2>Explore the menu.</h2></div>
+      <span style="color:#73796f;font-size:13px">Made for every craving.</span>
+    </div>
+    <div class="categories" id="categories">
+      <button class="active" data-category="All">All</button>
+      <button data-category="Silog">Silog</button>
+      <button data-category="Wings">Wings</button>
+      <button data-category="Pancit">Pancit</button>
+      <button data-category="Drinks">Drinks</button>
+      <button data-category="Snacks">Snacks</button>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section id="video" class="video-section">
+    <div class="eyebrow" style="color:#386746">TAKE A CLOSER LOOK</div>
+    <h2>From our kitchen.</h2>
+    <p>Add a video of your food, cooking process, or restaurant atmosphere here.</p>
+    <video id="foodVideo" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80"></video>
+    <p class="video-note">Your video will appear here after you add a video file to the videos folder and update the website code.</p>
+  </section>
+</main>
+
+<footer>
+  <div><div class="logo">OCEL <span>KITCHEN.</span></div><p>Good food, made for you.</p></div>
+  <p>Restaurant Menu Website · © <span id="year"></span></p>
+</footer>
+
+<script>
+const menuItems = [
+ {name:"Classic Silog",category:"Silog",price:99,description:"A satisfying Filipino breakfast favorite.",image:"https://images.unsplash.com/photo-1513442542250-854d436a73f2?auto=format&fit=crop&w=700&q=80"},
+ {name:"Crispy Chicken Wings",category:"Wings",price:149,description:"Crispy, flavorful, and made to enjoy.",image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80"},
+ {name:"Pancit Special",category:"Pancit",price:120,description:"A comforting noodle dish for every occasion.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80"},
+ {name:"Iced Coffee",category:"Drinks",price:75,description:"A refreshing pick-me-up for your day.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
+ {name:"Loaded Fries",category:"Snacks",price:99,description:"A tasty snack to share or enjoy yourself.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"},
+ {name:"Chicken Rice Meal",category:"Silog",price:129,description:"A hearty meal for a hungry day.",image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80"}
+];
+const peso = n => "₱"+n.toFixed(2);
+function renderMenu(category="All"){
+ const grid=document.getElementById("menuGrid");
+ const items=menuItems.filter(item=>category==="All"||item.category===category);
+ grid.innerHTML=items.map(item=>`<article class="card">
+ <img loading="lazy" src="${item.image}" alt="${item.name}">
+ <div class="card-body"><div class="card-top"><h3>${item.name}</h3><span class="price">${peso(item.price)}</span></div>
+ <p>${item.description}</p></div></article>`).join("");
+}
+document.getElementById("categories").addEventListener("click",e=>{
+ const button=e.target.closest("button[data-category]");
+ if(!button)return;
+ document.querySelectorAll("#categories button").forEach(b=>b.classList.toggle("active",b===button));
+ renderMenu(button.dataset.category);
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderMenu();
+</script>
+</body>
+</html>
